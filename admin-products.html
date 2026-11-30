@@ -1,0 +1,85 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090b"><title>المنتجات والمخزون | Hetta Fashion</title><link rel="stylesheet" href="assets/style.css"></head><body>
+<header><div class="topline"><div class="container"><span>✦ اكتشف اختيارات Hetta Fashion</span><span><a href="track-order.html">تتبع طلبك</a>　|　<a href="#" onclick="setLang('en');return false">English</a>　<a href="#" onclick="setLang('ar');return false">العربية</a></span></div></div>
+<div class="container header-main"><button class="theme-toggle" type="button" id="theme-toggle" aria-label="تبديل المظهر" title="تبديل المظهر"><span class="theme-icon">☾</span></button><a class="brand brand-logo" href="index.html" aria-label="Hetta Fashion"><img class="brand-logo-img" src="assets/logo-dark.png" data-dark="assets/logo-dark.png" data-light="assets/logo-light.png" alt="Hetta Fashion"></a><form class="searchbar" onsubmit="event.preventDefault();location.href='shop.html?q='+encodeURIComponent(this.q.value)"><input name="q" placeholder="ابحث عن ساعة، نظارة، سوار..."><button aria-label="بحث">⌕</button></form><div class="head-actions"><a class="action-link account-link" href="account.html"><span class="action-icon">♙</span><span>حسابي</span></a><a class="action-link wishlist-link" href="wishlist.html"><span class="action-icon">♡</span><span>المفضلة</span></a><a class="action-link cart-link" href="cart.html"><span class="action-icon">🛍</span><span id="cart-count">0</span></a></div></div><div class="shipping-marquee"><div class="shipping-marquee-track"><span>✦ اكتشف اختيارات Hetta Fashion</span><span>✦ تسوق بأناقة مع Hetta Fashion</span><span>🚚 Free shipping on orders over EGP 1,500</span><span>✦ تفاصيل صغيرة تصنع فرقًا كبيرًا</span></div></div><nav class="nav container"><a href="index.html">الرئيسية</a><a href="shop.html">كل المنتجات</a><a href="shop.html?cat=الساعات">الساعات</a><a href="shop.html?cat=النظارات">النظارات</a><a href="shop.html?cat=الأساور">الأساور</a><a href="shop.html?cat=السلاسل">السلاسل</a><a href="admin.html">الإدارة</a><a class="admin-logout" href="#" onclick="sessionStorage.removeItem('hf_admin_session');location.href='admin-login.html';return false">تسجيل خروج</a></nav></header>
+
+<section class="hero"><div class="container"><div class="eyebrow">CATALOG MANAGEMENT · V6</div><h1>إدارة المنتجات والمخزون</h1><p class="muted">إضافة وتعديل وإخفاء ونسخ المنتجات من لوحة الإدارة.</p></div></section>
+<main class="container section"><div class="admin-shell">
+<aside class="panel sidebar"><h3 style="padding:0 12px">Hetta Admin</h3><a href="admin.html">نظرة عامة</a><a class="active" href="admin-products.html">المنتجات والمخزون</a><a href="admin-orders.html">إدارة الطلبات</a><a href="admin-customize.html">تخصيص الواجهة</a><a href="admin-analytics.html">التحليلات والتقارير</a><a href="admin-settings.html">إعدادات المتجر</a><a href="index.html">العودة للمتجر ↗</a></aside>
+<section>
+<div class="panel">
+<div class="section-head"><h2 id="form-title">إضافة منتج جديد</h2><button class="btn ghost sm" type="button" id="cancel-edit" hidden>إلغاء التعديل</button></div>
+<form id="product-form"><input type="hidden" name="editId">
+<div class="two">
+<div class="field"><label>اسم المنتج</label><input name="name" required></div>
+<div class="field"><label>اسم المنتج بالإنجليزية</label><input name="name_en"></div>
+<div class="field"><label>القسم</label><select name="category"><option>الساعات</option><option>النظارات</option><option>الأساور</option><option>السلاسل</option><option>الحقائب</option><option>السماعات</option><option>الخواتم</option><option>الكابات</option></select></div>
+<div class="field"><label>السعر (جنيه)</label><input name="price" type="number" min="1" required></div>
+<div class="field"><label>السعر قبل الخصم</label><input name="old" type="number" min="0"></div>
+<div class="field"><label>المخزون</label><input name="stock" type="number" min="0" value="10"></div>
+<div class="field"><label>رابط الصورة الرئيسية</label><input name="img" type="url" placeholder="https://..."></div>
+<div class="field"><label>رفع صور إضافية (حتى 5 صور)</label><input name="photos" type="file" accept="image/*" multiple></div>
+<div class="field"><label>الوصف بالعربية</label><textarea name="description" rows="3"></textarea></div>
+<div class="field"><label>الوصف بالإنجليزية</label><textarea name="description_en" rows="3"></textarea></div>
+<div class="field"><label>الألوان</label><input name="color" placeholder="أسود, فضي, ذهبي"></div><div class="field"><label>صور الألوان (كل لون|رابط الصورة، افصل بين الألوان بفاصلة منقوطة)</label><textarea name="variantMap" rows="2" placeholder="أسود|https://...; فضي|https://..."></textarea></div><div class="field"><label>الخامة</label><input name="material"></div>
+<div class="field"><label>المقاسات</label><input name="sizes" placeholder="S, M, L أو مقاس واحد"></div>
+<div class="field"><label>كلمات البحث</label><input name="keywords" placeholder="ساعة، أسود، هدية"></div>
+</div><div id="image-preview" class="chips" style="margin:12px 0"></div>
+<button class="btn" type="submit" id="save-product">حفظ المنتج</button>
+</form></div>
+<div class="panel" style="margin-top:18px"><div class="section-head"><h2>قائمة المنتجات</h2><span class="muted" id="prod-count"></span></div>
+<div class="row wrap" style="margin-bottom:12px"><input id="product-search" placeholder="ابحث باسم المنتج أو القسم..." style="max-width:320px"><button class="btn ghost sm" id="export-products" type="button">تصدير JSON</button><label class="btn ghost sm" for="import-products">استيراد JSON</label><input id="import-products" type="file" accept=".json,application/json" hidden></div>
+<div id="products-table" class="table-wrap"></div></div>
+</section></div></main>
+<footer><div class="container footgrid"><div><a class="brand footer-brand" href="index.html"><img class="footer-logo brand-logo-img" src="assets/logo-dark.png" data-dark="assets/logo-dark.png" data-light="assets/logo-light.png" alt="Hetta Fashion"></a><p>إكسسوارات أنيقة بتفاصيل مختارة، تكمل أسلوبك.</p></div><div class="footer-shop"><b>تسوق</b><div class="footer-shop-links"><a href="shop.html">كل المنتجات</a><a href="shop.html?cat=الساعات">الساعات</a><a href="shop.html?cat=النظارات">النظارات</a><a href="shop.html?cat=الحقائب">الحقائب</a></div></div><div><b>خدمة العملاء</b><p><a href="account.html">حسابي وطلباتي</a></p><p><a href="track-order.html">تتبع الطلب</a></p></div><div><b>تواصل معنا</b><div class="footer-socials" role="group" aria-label="حسابات التواصل الاجتماعي"><span class="footer-social-icon" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="footer-social-icon" role="img" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.6V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.9v8h3.3Z" fill="currentColor"/></svg></span><span class="footer-social-icon" role="img" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.6 3c.4 2.4 1.8 3.8 4.4 4v3.2a9.3 9.3 0 0 1-4.4-1.4v6.8a5.8 5.8 0 1 1-5.8-5.8c.5 0 1 .1 1.5.2v3.4a2.8 2.8 0 1 0 1.3 2.4V3h3Z" fill="currentColor"/></svg></span></div><p>© Hetta Fashion 2026</p></div></div></footer><div class="toast" id="toast"></div>
+<script src="assets/app.js"></script><script>
+(()=>{
+const form=document.getElementById('product-form'), table=document.getElementById('products-table');
+const readProducts=()=>read('hf_admin_products',[]);
+const saveProducts=p=>write('hf_admin_products',p);
+let uploaded=[];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function reset(){form.reset();form.elements.editId.value='';uploaded=[];document.getElementById('image-preview').innerHTML='';document.getElementById('form-title').textContent='إضافة منتج جديد';document.getElementById('save-product').textContent='حفظ المنتج';document.getElementById('cancel-edit').hidden=true}
+function render(){
+ const q=document.getElementById('product-search').value.trim().toLowerCase(), p=readProducts();
+ document.getElementById('prod-count').textContent=p.length+' منتج';
+ const rows=p.filter(x=>(x.name+' '+x.category).toLowerCase().includes(q));
+ table.innerHTML=rows.length?'<table><thead><tr><th>المنتج</th><th>القسم</th><th>السعر</th><th>المخزون</th><th>الحالة</th><th>الإجراءات</th></tr></thead><tbody>'+rows.map(x=>`<tr><td><div class="row"><img src="${esc(x.img)}" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px"><span>${esc(x.name)}</span></div></td><td>${esc(x.category)}</td><td>${fmt(x.price)}</td><td>${Number(x.stock)||0}</td><td>${x.active===false?'مخفي':'ظاهر'}</td><td><div class="row wrap"><button class="chip" data-action="edit" data-id="${esc(x.id)}">تعديل</button><button class="chip" data-action="toggle" data-id="${esc(x.id)}">${x.active===false?'إظهار':'إخفاء'}</button><button class="chip" data-action="copy" data-id="${esc(x.id)}">نسخ</button><button class="chip" data-action="delete" data-id="${esc(x.id)}">حذف</button></div></td></tr>`).join('')+'</tbody></table>':'<div class="empty">لا توجد منتجات مطابقة.</div>';
+}
+document.getElementById('product-search').addEventListener('input',render);
+document.getElementById('cancel-edit').onclick=reset;
+form.elements.photos.addEventListener('change',async e=>{
+ uploaded=[];const files=[...e.target.files].slice(0,5);
+ for(const file of files){if(!file.type.startsWith('image/'))continue;if(file.size>1024*1024){toast('كل صورة يجب ألا تتجاوز 1 ميجابايت');continue}
+  uploaded.push(await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)}));
+ }
+ document.getElementById('image-preview').innerHTML=uploaded.map(src=>`<img src="${src}" style="width:64px;height:64px;object-fit:cover;border-radius:8px">`).join('');
+});
+form.onsubmit=async e=>{
+ e.preventDefault();const d=Object.fromEntries(new FormData(form).entries()), p=readProducts();
+ const existing=p.find(x=>x.id===d.editId);
+ const images=[...(existing?.images||[]),...uploaded].slice(0,6);
+ const variants=(d.variantMap||'').split(';').map(v=>v.trim()).filter(Boolean).map(v=>{let [name,image]=v.split('|');return{name:name.trim(),image:(image||'').trim()||d.img||existing?.img}});const item={...existing,...d,id:d.editId||'HF'+Date.now(),price:Number(d.price),old:Number(d.old)||Number(d.price),stock:Number(d.stock)||0,active:existing?.active!==false,rating:existing?.rating||0,images,variants};
+ item.img=uploaded[0]||d.img||existing?.img||'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900';
+ item.name_en=d.name_en||d.name;item.category_en=({'الساعات':'Watches','النظارات':'Sunglasses','الأساور':'Bracelets','السلاسل':'Necklaces','الحقائب':'Bags','السماعات':'Earbuds','الخواتم':'Rings','الكابات':'Caps'})[d.category]||d.category;
+ delete item.photos;delete item.editId;delete item.variantMap;
+ if(existing){p[p.findIndex(x=>x.id===d.editId)]=item;toast('تم تحديث المنتج في بيانات هذا المتصفح')}
+ else{p.unshift(item);toast('تمت إضافة المنتج إلى بيانات هذا المتصفح')}
+ saveProducts(p);reset();render();
+};
+table.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action]');if(!b)return;
+ const p=readProducts(),i=p.findIndex(x=>x.id===b.dataset.id);if(i<0)return;
+ if(b.dataset.action==='delete'){if(!confirm('هل أنت متأكد من حذف المنتج؟'))return;p.splice(i,1)}
+ if(b.dataset.action==='toggle')p[i].active=p[i].active===false;
+ if(b.dataset.action==='copy'){p.unshift({...p[i],id:'HF'+Date.now(),name:p[i].name+' - نسخة'});toast('تم نسخ المنتج')}
+ if(b.dataset.action==='edit'){
+  const x=p[i];Object.keys(x).forEach(k=>{if(form.elements[k]&&typeof x[k]!=='object')form.elements[k].value=x[k]??''});
+  if(form.elements.variantMap)form.elements.variantMap.value=(x.variants||[]).map(v=>(v.name||v.color)+'|'+(v.image||'')).join('; ');form.elements.editId.value=x.id;document.getElementById('form-title').textContent='تعديل المنتج';document.getElementById('save-product').textContent='حفظ التعديلات';document.getElementById('cancel-edit').hidden=false;window.scrollTo({top:0,behavior:'smooth'});return;
+ }
+ saveProducts(p);render();
+});
+document.getElementById('export-products').onclick=()=>{const blob=new Blob([JSON.stringify(readProducts(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hetta-products.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('import-products').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data))throw Error();saveProducts(data);render();toast('تم استيراد المنتجات')}catch{toast('ملف JSON غير صالح')}e.target.value=''};
+render();
+})();
+</script></body></html>

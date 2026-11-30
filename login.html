@@ -1,0 +1,89 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08090b"><title>تسجيل الدخول | Hetta Fashion</title><link rel="stylesheet" href="assets/style.css"></head><body>
+<header><div class="topline"><div class="container"><span>✦ اكتشف اختيارات Hetta Fashion</span></div></div>
+<div class="container header-main"><div class="header-brand-group"><a class="brand brand-logo" href="index.html" aria-label="Hetta Fashion"><img class="brand-logo-img" src="assets/logo-dark.png" data-dark="assets/logo-dark.png" data-light="assets/logo-light.png" alt="Hetta Fashion"></a></div><form class="searchbar" onsubmit="event.preventDefault();location.href='shop.html?q='+encodeURIComponent(this.q.value)"><input name="q" id="site-search" autocomplete="off" placeholder="ابحث باسم المنتج أو صفته أو لونه..." aria-label="Search products"><div class="search-suggestions" id="search-suggestions"></div><button aria-label="بحث">⌕</button></form><div class="head-actions"><button class="mobile-search-toggle" type="button" aria-label="بحث" aria-expanded="false">⌕</button><div class="header-controls"><button class="theme-toggle" type="button" id="theme-toggle" aria-label="تبديل المظهر" title="تبديل المظهر"><span class="theme-icon">☾</span></button><button class="lang-switch header-lang" onclick="setLang(currentLang==='ar'?'en':'ar')" id="lang-switch">EN</button></div><a class="action-link account-link" href="account.html"><span class="action-icon">♙</span><span>حسابي</span></a><a class="action-link wishlist-link" href="wishlist.html"><span class="action-icon">♡</span><span>المفضلة</span></a><a class="action-link cart-link" href="cart.html"><span class="action-icon">🛍</span><span id="cart-count">0</span></a></div></div><div class="shipping-marquee"><div class="shipping-marquee-track"><span>✦ اكتشف اختيارات Hetta Fashion</span><span>✦ تسوق بأناقة مع Hetta Fashion</span><span>🚚 Free shipping on orders over EGP 1,500</span><span>✦ تفاصيل صغيرة تصنع فرقًا كبيرًا</span></div></div><nav class="nav container" aria-label="Main navigation">
+<a href="index.html" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+<details class="nav-menu"><summary data-ar="تسوق" data-en="Shop">تسوق</summary><div class="nav-drop"><a href="shop.html" data-ar="كل المنتجات" data-en="All products">كل المنتجات</a><a href="shop.html?sort=popular" data-ar="الأكثر مبيعًا" data-en="Best sellers">الأكثر مبيعًا</a><a href="shop.html?sort=offers" data-ar="العروض والخصومات" data-en="Offers & deals">العروض والخصومات</a></div></details>
+<details class="nav-menu"><summary data-ar="الأقسام" data-en="Categories">الأقسام</summary><div class="nav-drop"><a href="shop.html?cat=الساعات" data-ar="الساعات" data-en="Watches">الساعات</a><a href="shop.html?cat=النظارات" data-ar="النظارات الشمسية" data-en="Sunglasses">النظارات الشمسية</a><a href="shop.html?cat=الأساور" data-ar="الأساور" data-en="Bracelets">الأساور</a><a href="shop.html?cat=السلاسل" data-ar="السلاسل" data-en="Necklaces">السلاسل</a><a href="shop.html?cat=الخواتم" data-ar="الخواتم" data-en="Rings">الخواتم</a><a href="shop.html?cat=الحقائب" data-ar="الحقائب" data-en="Bags">الحقائب</a><a href="shop.html?cat=الكابات" data-ar="الكابات" data-en="Caps">الكابات</a><a href="shop.html?cat=السماعات" data-ar="السماعات" data-en="Earbuds">السماعات</a></div></details>
+<details class="nav-menu"><summary data-ar="المساعدة" data-en="Help">المساعدة</summary><div class="nav-drop"><a href="track-order.html" data-ar="تتبع طلبك" data-en="Track order">تتبع طلبك</a><a href="account.html" data-ar="حسابي وطلباتي" data-en="My account">حسابي وطلباتي</a><a href="wishlist.html" data-ar="قائمة المفضلة" data-en="Wishlist">قائمة المفضلة</a><a href="login.html" data-ar="تسجيل الدخول" data-en="Sign in">تسجيل الدخول</a></div></details>
+</nav></header>
+
+<section class="container section" style="max-width:560px"><div class="panel">
+<div style="text-align:center"><div class="brand-mark" style="margin:auto">H</div><h1>مرحبًا بك في Hetta</h1><p class="muted">سجّل الدخول أو أنشئ حسابًا لمتابعة طلباتك.</p></div>
+<div class="chips" style="justify-content:center;margin:18px 0"><button type="button" class="chip active" data-mode="login">تسجيل الدخول</button><button type="button" class="chip" data-mode="register">إنشاء حساب</button></div>
+<form id="auth-form" novalidate>
+<div class="field" id="name-field" hidden><label>الاسم بالكامل</label><input name="name" autocomplete="name" placeholder="اسمك بالكامل"></div>
+<div class="field"><label id="identifier-label">اسم المستخدم أو البريد الإلكتروني</label><input required name="identifier" autocomplete="username" placeholder="Username أو name@example.com"></div>
+<div class="field" id="username-field" hidden><label>اسم المستخدم (Username)</label><input name="username" autocomplete="username" minlength="3" maxlength="24" placeholder="مثال: anas_2026" dir="ltr"></div>
+<div class="field" id="email-field" hidden><label>البريد الإلكتروني (Email)</label><input name="email" type="email" autocomplete="email" placeholder="name@example.com" dir="ltr"></div>
+<div class="field"><label>كلمة المرور</label><input required name="password" type="password" minlength="8" placeholder="8 أحرف على الأقل" autocomplete="current-password"></div>
+<div class="field" id="confirm-field" hidden><label>تأكيد كلمة المرور</label><input name="confirm" type="password" minlength="8" placeholder="أعد كتابة كلمة المرور" autocomplete="new-password"></div>
+<div class="field" id="phone-field" hidden><label>رقم الهاتف</label><input name="phone" type="tel" placeholder="01xxxxxxxxx"></div>
+<label class="remember"><input type="checkbox" id="show-password"> إظهار كلمة المرور</label>
+<button class="btn full" id="auth-submit" type="submit">دخول</button><p id="auth-message" class="muted" role="status" aria-live="polite"></p>
+</form>
+<p class="muted" style="font-size:12px;text-align:center;margin-top:15px">تنبيه: تسجيل الحسابات في هذه النسخة ما زال تجريبيًا ومحليًا على هذا المتصفح. لا تستخدم كلمة مرور حقيقية قبل ربط مصادقة آمنة بالخادم.</p>
+</div></section>
+<footer><div class="container footgrid"><div><a class="brand footer-brand" href="index.html"><img class="footer-logo brand-logo-img" src="assets/logo-dark.png" data-dark="assets/logo-dark.png" data-light="assets/logo-light.png" alt="Hetta Fashion"></a><p>إكسسوارات أنيقة بتفاصيل مختارة، تكمل أسلوبك.</p></div><div class="footer-shop"><b>تسوق</b><div class="footer-shop-links"><a href="shop.html">كل المنتجات</a><a href="shop.html?cat=الساعات">الساعات</a><a href="shop.html?cat=النظارات">النظارات</a><a href="shop.html?cat=الحقائب">الحقائب</a></div></div><div><b>خدمة العملاء</b><p><a href="account.html">حسابي وطلباتي</a></p><p><a href="track-order.html">تتبع الطلب</a></p></div><div><b>تواصل معنا</b><div class="footer-socials" role="group" aria-label="حسابات التواصل الاجتماعي"><span class="footer-social-icon" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="footer-social-icon" role="img" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.6V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.9v8h3.3Z" fill="currentColor"/></svg></span><span class="footer-social-icon" role="img" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16.6 3c.4 2.4 1.8 3.8 4.4 4v3.2a9.3 9.3 0 0 1-4.4-1.4v6.8a5.8 5.8 0 1 1-5.8-5.8c.5 0 1 .1 1.5.2v3.4a2.8 2.8 0 1 0 1.3 2.4V3h3Z" fill="currentColor"/></svg></span></div><p>© Hetta Fashion 2026</p></div></div></footer><div class="toast" id="toast"></div>
+<script src="assets/app.js"></script><script>
+(()=>{
+let mode='login';
+const params=new URLSearchParams(location.search);
+const requestedNext=params.get('next')||'account.html';
+const nextPage=['cart.html','account.html','index.html','shop.html'].includes(requestedNext)?requestedNext:'account.html';
+const form=document.getElementById('auth-form'), msg=document.getElementById('auth-message');
+const users=()=>read('hf_demo_users',[]);
+const setMode=m=>{
+ mode=m;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+ ['name-field','username-field','email-field','confirm-field','phone-field'].forEach(id=>document.getElementById(id).hidden=m!=='register');
+ document.querySelector('[name=identifier]').hidden=m==='register';
+ document.getElementById('identifier-label').hidden=m==='register';
+ document.getElementById('auth-submit').textContent=m==='login'?'دخول':'إنشاء الحساب';
+ document.querySelector('[name=password]').autocomplete=m==='login'?'current-password':'new-password';
+ msg.textContent='';
+};
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+document.getElementById('show-password').addEventListener('change',e=>{
+ ['password','confirm'].forEach(n=>{let el=form.elements[n];if(el)el.type=e.target.checked?'text':'password'});
+});
+form.addEventListener('submit',e=>{
+ e.preventDefault(); const d=Object.fromEntries(new FormData(form).entries());
+ const list=users();
+ if(mode==='register'){
+  const username=(d.username||'').trim(), email=(d.email||'').trim().toLowerCase();
+  if(!/^[a-zA-Z0-9_.-]{3,24}$/.test(username)){msg.textContent='اسم المستخدم يجب أن يكون 3 إلى 24 حرفًا إنجليزيًا أو رقمًا، ويمكن استخدام _ أو . أو -.';return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='أدخل بريدًا إلكترونيًا صحيحًا.';return}
+  if(username.toLowerCase()==='admin'){msg.textContent='اسم المستخدم admin محجوز لحساب الإدارة. اختر اسم مستخدم آخر.';return}
+  if(list.some(u=>String(u.username||'').toLowerCase()===username.toLowerCase())){msg.textContent='اسم المستخدم مستخدم بالفعل. اختر اسمًا آخر.';return}
+  if(list.some(u=>String(u.email||'').toLowerCase()===email)){msg.textContent='البريد الإلكتروني مسجل بالفعل.';return}
+  if((d.password||'').length<8){msg.textContent='كلمة المرور يجب ألا تقل عن 8 أحرف.';return}
+  if(d.password!==d.confirm){msg.textContent='كلمتا المرور غير متطابقتين.';return}
+  const user={id:'U'+Date.now(),name:(d.name||'').trim()||username,username,email,phone:d.phone||'',password:d.password,createdAt:new Date().toISOString()};
+  list.push(user);write('hf_demo_users',list);
+  write('hf_demo_user',{id:user.id,name:user.name,username:user.username,email:user.email,phone:user.phone});
+  msg.textContent='تم إنشاء الحساب التجريبي بنجاح.';setTimeout(()=>location.href=nextPage,450);
+ }else{
+  const key=(d.identifier||'').trim().toLowerCase();
+  // Admin signs in through the same customer login form; admin is never stored as a customer.
+  if(key==='admin' && d.password==='HF-Admin-2026!'){
+   localStorage.removeItem('hf_demo_user');
+   localStorage.removeItem('hf_user_session');
+   localStorage.removeItem('hf_current_user');
+   localStorage.removeItem('hf_logged_user');
+   sessionStorage.setItem('hf_admin_session','HF_ADMIN_AUTHENTICATED');
+   const adminNext=params.get('next')||'admin.html';
+   const safeAdminNext=/^admin(?:-[\w-]+)?\.html$/.test(adminNext)&&adminNext!=='admin-login.html'?adminNext:'admin.html';
+   msg.textContent='تم تسجيل دخول المدير. جاري فتح لوحة الإدارة...';
+   setTimeout(()=>location.href=safeAdminNext,350);
+   return;
+  }
+  // A normal customer login clears any previous admin session on this browser tab.
+  sessionStorage.removeItem('hf_admin_session');
+  const user=list.find(u=>String(u.username||'').toLowerCase()===key||String(u.email||'').toLowerCase()===key);
+  if(!user || user.password!==d.password){msg.textContent='اسم المستخدم أو البريد الإلكتروني أو كلمة المرور غير صحيحة.';return}
+  write('hf_demo_user',{id:user.id,name:user.name,username:user.username,email:user.email,phone:user.phone||''});
+  msg.textContent='تم تسجيل الدخول بنجاح.';setTimeout(()=>location.href=nextPage,400);
+ }
+});
+})();
+</script></body></html>

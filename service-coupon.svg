@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="180" viewBox="0 0 240 180" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="35" y1="53" x2="202" y2="136" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2DDAF"/>
+      <stop offset=".52" stop-color="#C6A15B"/>
+      <stop offset="1" stop-color="#94703D"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="44" y1="60" x2="197" y2="123" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1F1ED" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#B9C1CB" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="42" y1="61" x2="194" y2="127" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAD7AE" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#C6A15B" stop-opacity=".025"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="0" cy="0" r="1" gradientTransform="matrix(86 0 0 52 120 95)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C6A15B" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#C6A15B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="120" cy="95" rx="86" ry="52" fill="url(#aura)"/>
+  <path d="M45 54h150v22a15 15 0 0 0 0 30v22H45v-22a15 15 0 0 0 0-30V54Z" fill="url(#glass)" stroke="url(#gold)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M120 59v9m0 8v9m0 8v9m0 8v9m0 8v6" stroke="url(#silver)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <g stroke="url(#gold)" stroke-width="3.5" stroke-linecap="round">
+    <circle cx="91" cy="80" r="5"/>
+    <circle cx="106" cy="109" r="5"/>
+    <path d="m108 77-19 35"/>
+  </g>
+  <path d="M204 49h8m-4-4v8" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+</svg>

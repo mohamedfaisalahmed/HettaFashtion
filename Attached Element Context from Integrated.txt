@@ -1,0 +1,91 @@
+Attached Element Context from Integrated Browser
+
+Element: button.icon-action
+
+URL: file:///C:/Users/fysla/OneDrive/%D8%B3%D8%B7%D8%AD%20%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%B9%D9%84%D9%8A%20%D9%85%D8%A7%20%D8%AA%D9%81%D8%B1%D8%AC/index.html
+
+HTML Path: section.section > div.home-products-carousel > div.home-products-row > div#home-products-top.grid.home-products-track.home-products-track-rtl > article.card.product-card > div.product-card-tools > button.icon-action
+
+Outer HTML:
+```html
+<button class="icon-action " title="إضافة/إزالة من المفضلة" onclick="toggleWishById(&quot;HF013&quot;)">♡</button>
+```
+
+Dimensions:
+- top: 400px
+- left: 68px
+- width: 36px
+- height: 36px
+
+CSS:
+```css
+* { box-sizing:border-box }
+button, input, select, textarea { font:inherit }
+button { cursor:pointer }
+.icon-action { width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#08090bc9;color:#fff;border:1px solid #c6a15b99;font-size:20px;backdrop-filter:blur(8px) }
+.icon-action:hover, .icon-action.is-liked { background:#c6a15b;color:#111 }
+
+/* Inherited */
+html[dir="rtl"] .home-products-track .product-card { direction:rtl }
+.grid.home-products-track { direction:ltr }
+body { color:var(--text); font:15px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif }
+body { color:var(--text) }
+
+/* Resolved values */
+margin: 0px /*UA*/;
+border-radius: 50%;
+border: 1px solid rgba(198, 161, 91, 0.6);
+align-items: center;
+appearance: auto /*UA*/;
+backdrop-filter: blur(8px);
+background-attachment: scroll;
+background-clip: border-box;
+background-color: rgb(198, 161, 91);
+background-image: none;
+background-origin: padding-box;
+background-position-x: 0%;
+background-position-y: 0%;
+background-repeat: repeat;
+background-size: auto;
+box-sizing: border-box;
+color: rgb(17, 17, 17);
+cursor: pointer;
+direction: rtl;
+display: grid;
+font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+font-feature-settings: normal;
+font-kerning: auto;
+font-language-override: normal;
+font-optical-sizing: auto;
+font-size: 20px;
+font-size-adjust: none;
+font-stretch: 100%;
+font-style: normal;
+font-variant-alternates: normal;
+font-variant-caps: normal;
+font-variant-east-asian: normal;
+font-variant-emoji: normal;
+font-variant-ligatures: normal;
+font-variant-numeric: normal;
+font-variant-position: normal;
+font-variation-settings: normal;
+font-weight: 400;
+height: 36px;
+justify-items: center;
+letter-spacing: normal /*UA*/;
+line-height: 34px;
+padding-block-end: 1px /*UA*/;
+padding-block-start: 1px /*UA*/;
+padding-inline-end: 6px /*UA*/;
+padding-inline-start: 6px /*UA*/;
+text-align: center /*UA*/;
+text-indent: 0px /*UA*/;
+text-rendering: auto /*UA*/;
+text-shadow: none /*UA*/;
+text-transform: none /*UA*/;
+width: 36px;
+word-spacing: 0px /*UA*/;
+
+/* CSS variables */
+--text: #f7f7f7;
+```
